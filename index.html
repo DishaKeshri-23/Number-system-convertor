@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number System Converter — Binary, Octal, Decimal &amp; Hex</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>Number System Converter</h1>
+        <p class="subtitle">
+          Live arbitrary-precision integer &amp; fractional conversion across Binary, Octal, Decimal, and Hexadecimal.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+        <button type="button" id="themeToggle" class="btn btn-secondary" aria-label="Toggle color theme">
+          Light Mode
+        </button>
+      </div>
+    </header>
+
+    <section class="presets" aria-label="Quick presets">
+      <span class="presets-label">Try sample:</span>
+      <button type="button" class="chip" data-base="10" data-value="42">42 (Dec)</button>
+      <button type="button" class="chip" data-base="10" data-value="255">255 (Dec)</button>
+      <button type="button" class="chip" data-base="10" data-value="1024">1024 (Dec)</button>
+      <button type="button" class="chip" data-base="10" data-value="-42">-42 (Neg)</button>
+      <button type="button" class="chip" data-base="10" data-value="10.625">10.625 (Frac)</button>
+      <button type="button" class="chip" data-base="16" data-value="DEADBEEF">DEADBEEF (Hex)</button>
+    </section>
+
+    <main class="converter-grid">
+      <article class="base-card" data-base="2">
+        <div class="base-header">
+          <div>
+            <span class="base-pill">BASE 2</span>
+            <label for="input-2">Binary</label>
+          </div>
+          <button type="button" class="btn-copy" data-copy="2">Copy</button>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">0b</span>
+          <input id="input-2" data-base="2" type="text" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. 101010 or 1010.101" />
+        </div>
+        <div class="meta-line" id="grouped-2">Nibble view: —</div>
+        <div class="error-msg" id="error-2" role="alert"></div>
+      </article>
+
+      <article class="base-card" data-base="8">
+        <div class="base-header">
+          <div>
+            <span class="base-pill">BASE 8</span>
+            <label for="input-8">Octal</label>
+          </div>
+          <button type="button" class="btn-copy" data-copy="8">Copy</button>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">0o</span>
+          <input id="input-8" data-base="8" type="text" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. 52 or 12.5" />
+        </div>
+        <div class="meta-line">Valid digits: 0–7</div>
+        <div class="error-msg" id="error-8" role="alert"></div>
+      </article>
+
+      <article class="base-card" data-base="10">
+        <div class="base-header">
+          <div>
+            <span class="base-pill">BASE 10</span>
+            <label for="input-10">Decimal</label>
+          </div>
+          <button type="button" class="btn-copy" data-copy="10">Copy</button>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">10</span>
+          <input id="input-10" data-base="10" type="text" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. 42, -42, or 10.625" />
+        </div>
+        <div class="meta-line">Valid digits: 0–9</div>
+        <div class="error-msg" id="error-10" role="alert"></div>
+      </article>
+
+      <article class="base-card" data-base="16">
+        <div class="base-header">
+          <div>
+            <span class="base-pill">BASE 16</span>
+            <label for="input-16">Hexadecimal</label>
+          </div>
+          <button type="button" class="btn-copy" data-copy="16">Copy</button>
+        </div>
+        <div class="input-wrap">
+          <span class="prefix">0x</span>
+          <input id="input-16" data-base="16" type="text" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. 2A or A.A" />
+        </div>
+        <div class="meta-line">Valid digits: 0–9, A–F</div>
+        <div class="error-msg" id="error-16" role="alert"></div>
+      </article>
+    </main>
+
+    <section class="details-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Step-by-Step Conversion</h2>
+          <div class="target-select-wrap">
+            <label for="stepTargetBase">Explain to:</label>
+            <select id="stepTargetBase">
+              <option value="2">Binary (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10">Decimal (10)</option>
+              <option value="16" selected>Hexadecimal (16)</option>
+            </select>
+          </div>
+        </div>
+        <div id="stepsContainer" class="steps-container">
+          <p class="muted">Enter a number in any base above to see the step-by-step math.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Bit Inspector &amp; Two's Complement</h2>
+        </div>
+        <div id="bitInspector" class="bit-inspector">
+          <p class="muted">Integer bit-width and two's complement encodings appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Recent History</h2>
+          <button type="button" id="clearHistoryBtn" class="btn btn-ghost btn-sm">Clear History</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="muted">No conversions yet.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Quick Reference (0 – 15)</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Dec</th>
+                <th>Binary (4-bit)</th>
+                <th>Octal</th>
+                <th>Hex</th>
+              </tr>
+            </thead>
+            <tbody id="refTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

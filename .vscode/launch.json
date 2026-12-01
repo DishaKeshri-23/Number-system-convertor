@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Serve Website (Python HTTP Server)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "http.server",
+            "args": ["5500", "--bind", "127.0.0.1"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
